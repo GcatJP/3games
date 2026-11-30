@@ -369,6 +369,252 @@
       .slot .label span {
         text-align: center;
       }
+      /* ---- help button (header) ---- */
+      .help-btn {
+        background: var(--sun);
+        color: var(--ink);
+        box-shadow: 0 3px 0 #c9a21f;
+        padding: 4px 11px;
+      }
+
+      /* ---- instructions card ---- */
+      .help-card {
+        background: var(--white);
+        border: 4px solid var(--sun);
+        border-radius: 24px;
+        box-shadow: 0 10px 0 rgba(0, 0, 0, 0.15);
+        width: 100%;
+        max-width: 400px;
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+        padding: clamp(14px, 4vw, 24px);
+        font-family:
+          "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN",
+          "BIZ UDPGothic", "Meiryo", sans-serif;
+        color: var(--ink);
+      }
+      .help-title {
+        font-family:
+          "Chalkboard SE", "Comic Sans MS", "Segoe Print",
+          "Hiragino Maru Gothic ProN", sans-serif;
+        text-align: center;
+        color: var(--coral);
+        -webkit-text-stroke: 1px var(--ocean-deep);
+        font-size: clamp(24px, 7vw, 32px);
+        line-height: 1.2;
+      }
+      .help-sub {
+        text-align: center;
+        font-weight: bold;
+        font-size: clamp(11px, 3vw, 13px);
+        color: var(--ocean);
+        margin-bottom: 8px;
+      }
+
+      /* steps */
+      .steps {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(7px, 2vw, 10px);
+      }
+      .steps li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: clamp(15px, 4.4vw, 19px);
+        font-weight: bold;
+        line-height: 1.5;
+      }
+      .steps .num {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--ocean);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-size: 17px;
+        border: 2px solid var(--sun);
+      }
+      .steps em {
+        font-style: normal;
+        color: var(--coral);
+      }
+      .tip {
+        margin: clamp(10px, 3vw, 14px) 0;
+        padding: 8px 12px;
+        background: #fff1c4;
+        border: 2px dashed var(--sun);
+        border-radius: 14px;
+        font-weight: bold;
+        font-size: clamp(14px, 4vw, 17px);
+        line-height: 1.5;
+        text-align: center;
+      }
+      .start-btn {
+        display: block;
+        width: 100%;
+        font-size: clamp(18px, 5vw, 22px);
+        padding: 10px 12px;
+      }
+
+      /* demo: drag a word card onto its picture */
+      .dnd-demo {
+        position: relative;
+        width: 260px;
+        max-width: 100%;
+        height: 190px;
+        margin: 0 auto 10px;
+      }
+      .d-slot {
+        position: absolute;
+        top: 0;
+        width: 84px;
+        height: 96px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        background: var(--white);
+        border: 2.5px solid var(--sun);
+        border-radius: 12px;
+        box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
+        padding: 4px;
+        transition:
+          transform 0.2s,
+          border-color 0.2s;
+      }
+      .d-slot.l {
+        left: 28px;
+      }
+      .d-slot.r {
+        left: 148px;
+      }
+      .d-slot img {
+        width: 100%;
+        height: 58px;
+        object-fit: contain;
+      }
+      .d-label {
+        width: 100%;
+        height: 26px;
+        border-top: 2px dashed var(--sun);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-weight: bold;
+        font-size: 14px;
+        color: var(--ocean-deep);
+      }
+      .d-slot.over {
+        transform: scale(1.06);
+        border-color: orange;
+      }
+      .d-slot.wrong {
+        animation: shake 0.4s;
+      }
+      .d-slot.done {
+        background: linear-gradient(135deg, #fffbea, #fff1c4);
+        animation: glow 1s ease-in-out infinite alternate;
+      }
+      .d-slot.done .d-label {
+        border-top-color: transparent;
+      }
+      .d-spark {
+        position: absolute;
+        top: -8px;
+        right: -6px;
+        font-size: 20px;
+        opacity: 0;
+      }
+      .d-slot.done .d-spark {
+        opacity: 1;
+      }
+      .d-chip {
+        position: absolute;
+        left: 85px;
+        top: 114px;
+        width: 90px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: repeating-linear-gradient(
+          135deg,
+          var(--ocean) 0,
+          var(--ocean) 10px,
+          var(--ocean-light) 10px,
+          var(--ocean-light) 20px
+        );
+        border: 2.5px solid var(--white);
+        border-radius: 12px;
+        box-shadow: 0 3px 0 rgba(0, 0, 0, 0.14);
+        color: var(--white);
+        -webkit-text-stroke: 1px var(--ocean-deep);
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-weight: bold;
+        font-size: 15px;
+        transition: transform 0.6s ease;
+      }
+      .d-chip.drag {
+        box-shadow: 0 10px 18px rgba(0, 0, 0, 0.3);
+        z-index: 4;
+      }
+      .d-chip.used {
+        visibility: hidden;
+      }
+      .dnd-demo .d-fb {
+        top: 160px;
+      }
+
+      /* demo: finger + feedback line */
+      .d-fb {
+        position: absolute;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-weight: bold;
+        font-size: 16px;
+        color: #1d7a2c;
+        opacity: 0;
+        transform: scale(0.8);
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+      }
+      .d-fb.bad {
+        color: #c2522f;
+      }
+      .d-fb.on {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .d-finger {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 5;
+        font-size: 30px;
+        line-height: 1;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform 0.6s ease,
+          opacity 0.3s;
+      }
+      .d-finger span {
+        display: block;
+        transition: transform 0.15s;
+      }
+      .d-finger.tap span {
+        transform: scale(0.82);
+      }
     </style>
   </head>
   <body>
@@ -382,6 +628,13 @@
       <div class="header">
         <a class="reset-btn" href="index.html">⬅️ Back</a>
         <h1>Unit 1a</h1>
+        <button
+          class="reset-btn help-btn"
+          id="helpBtn"
+          aria-label="あそびかた (How to play)"
+        >
+          ❓
+        </button>
         <button class="reset-btn" id="resetBtn">Play Again 🦜</button>
       </div>
       <div class="zone targets" id="targets"></div>
@@ -396,11 +649,53 @@
       </div>
     </div>
     <div class="overlay show" id="startOverlay">
-      <div class="win-card">
-        <div class="win-emojis">🌴 Drag and Drop 🌴</div>
-        <h2>Ready?</h2>
-        <p>Drag each word to its picture!</p>
-        <button class="reset-btn" id="startBtn">Start 🌴</button>
+      <div class="help-card" lang="ja">
+        <h2 class="help-title">あそびかた 🌴</h2>
+        <p class="help-sub">Drag and Drop</p>
+
+        <div class="dnd-demo" aria-hidden="true">
+          <div class="d-slot l" id="dSlotL">
+            <img id="dImgL" src="" alt="" />
+            <div class="d-label"></div>
+          </div>
+          <div class="d-slot r" id="dSlotR">
+            <span class="d-spark">✨</span><img id="dImgR" src="" alt="" />
+            <div class="d-label" id="dLabelR"></div>
+          </div>
+          <div class="d-chip" id="dChip"></div>
+          <div class="d-fb" id="dFb"></div>
+          <div class="d-finger" id="dFinger"><span>👆</span></div>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <b class="num">1</b>
+            <span>下の <em>ことばカード</em>を ゆびで おさえよう。</span>
+          </li>
+          <li>
+            <b class="num">2</b>
+            <span>ゆびを はなさずに、合う <em>絵</em>まで ひっぱろう。</span>
+          </li>
+          <li>
+            <b class="num">3</b>
+            <span>絵の 上で ゆびを はなそう。</span>
+          </li>
+          <li>
+            <b class="num">4</b>
+            <span>合って いたら ぴったり! ちがったら カードが もどるよ。</span>
+          </li>
+          <li>
+            <b class="num">5</b>
+            <span><em>ぜんぶ</em> 合わせたら クリア!</span>
+          </li>
+        </ol>
+
+        <p class="tip">
+          💡 合うと 英語の 音が 聞こえるよ。<br />
+          声に 出して 言おう!
+        </p>
+
+        <button class="reset-btn start-btn" id="startBtn">はじめる! 🌴</button>
       </div>
     </div>
     <script>
@@ -643,9 +938,125 @@
         .addEventListener("click", newGame);
       document.getElementById("startBtn").addEventListener("click", () => {
         unlockAudio({ type: "click" });
+        stopDemo();
         document.getElementById("startOverlay").classList.remove("show");
       });
       newGame();
+
+      /* ---- instructions demo: drag a card to the wrong picture, then the right one ---- */
+      // uses the pair with the shortest word as the example
+      const dndPair = PAIRS.reduce((a, b) =>
+        b.word.length < a.word.length ? b : a,
+      );
+      const dndOther = PAIRS.find((p) => p !== dndPair);
+      const dSlotL = document.getElementById("dSlotL");
+      const dSlotR = document.getElementById("dSlotR");
+      const dLabelR = document.getElementById("dLabelR");
+      const dChip = document.getElementById("dChip");
+      const dFb = document.getElementById("dFb");
+      const dFinger = document.getElementById("dFinger");
+      document.getElementById("dImgL").src = dndOther.img;
+      document.getElementById("dImgR").src = dndPair.img;
+      dChip.textContent = dndPair.word;
+
+      const CHIP_X = 115,
+        CHIP_Y = 129; // finger position on the card
+      let demoToken = 0;
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      function showFb(text, bad) {
+        dFb.textContent = text;
+        dFb.classList.toggle("bad", !!bad);
+        dFb.classList.add("on");
+      }
+      function moveBoth(dx, dy) {
+        dFinger.style.transform = `translate(${CHIP_X + dx}px, ${CHIP_Y + dy}px)`;
+        dChip.style.transform =
+          `translate(${dx}px, ${dy}px)` +
+          (dChip.classList.contains("drag") ? " scale(1.08)" : "");
+      }
+      function demoReset() {
+        [dSlotL, dSlotR].forEach((x) =>
+          x.classList.remove("over", "wrong", "done"),
+        );
+        dLabelR.textContent = "";
+        dChip.classList.remove("drag", "used");
+        dChip.style.transition = "none";
+        dChip.style.transform = "";
+        dFb.classList.remove("on");
+        dFinger.classList.remove("tap");
+        dFinger.style.transition = "none";
+        dFinger.style.opacity = 0;
+        dFinger.style.transform = `translate(${CHIP_X}px, ${CHIP_Y}px)`;
+        void dFinger.offsetWidth;
+        dChip.style.transition = "";
+        dFinger.style.transition = "";
+      }
+      function pressCard() {
+        dFinger.classList.add("tap");
+        dChip.classList.add("drag");
+        dChip.style.transform = "scale(1.08)";
+      }
+      function releaseCard() {
+        dFinger.classList.remove("tap");
+        dChip.classList.remove("drag");
+      }
+      function stopDemo() {
+        demoToken++;
+      }
+      async function runDemo() {
+        const token = ++demoToken;
+        const alive = () => token === demoToken;
+        while (alive()) {
+          demoReset();
+          await sleep(600);
+          if (!alive()) return;
+
+          // 1. drag the card to the WRONG picture: it shakes and the card goes back
+          dFinger.style.opacity = 1;
+          await sleep(700);
+          pressCard();
+          await sleep(300);
+          moveBoth(-60, -86);
+          await sleep(700);
+          dSlotL.classList.add("over");
+          await sleep(500);
+          dSlotL.classList.remove("over");
+          releaseCard();
+          dSlotL.classList.add("wrong");
+          showFb("ちがうよ! カードが もどるよ", true);
+          moveBoth(0, 0);
+          await sleep(700);
+          dFinger.style.opacity = 0;
+          await sleep(1300);
+          if (!alive()) return;
+          dSlotL.classList.remove("wrong");
+          dFb.classList.remove("on");
+
+          // 2. drag the card to the RIGHT picture: it sticks, with a sparkle
+          dFinger.style.opacity = 1;
+          await sleep(700);
+          pressCard();
+          await sleep(300);
+          moveBoth(60, -86);
+          await sleep(700);
+          dSlotR.classList.add("over");
+          await sleep(500);
+          dSlotR.classList.remove("over");
+          releaseCard();
+          dSlotR.classList.add("done");
+          dLabelR.textContent = dndPair.word;
+          dChip.classList.add("used");
+          dFinger.style.opacity = 0;
+          showFb("ぴったり! ✨");
+          await sleep(2600);
+        }
+      }
+
+      document.getElementById("helpBtn").addEventListener("click", () => {
+        document.getElementById("startOverlay").classList.add("show");
+        runDemo();
+      });
+      runDemo();
     </script>
   </body>
 </html>

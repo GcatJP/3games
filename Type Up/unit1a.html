@@ -509,6 +509,253 @@
         transform: translateY(3px);
         box-shadow: none;
       }
+      /* ---- help button (header) ---- */
+      .help-btn {
+        background: var(--sun);
+        color: var(--ink);
+        box-shadow: 0 3px 0 #c9a21f;
+        padding: 4px 11px;
+      }
+
+      /* ---- instructions card ---- */
+      .help-card {
+        background: var(--white);
+        border: 4px solid var(--sun);
+        border-radius: 24px;
+        box-shadow: 0 10px 0 rgba(0, 0, 0, 0.15);
+        width: 100%;
+        max-width: 400px;
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+        padding: clamp(14px, 4vw, 24px);
+        font-family:
+          "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN",
+          "BIZ UDPGothic", "Meiryo", sans-serif;
+        color: var(--ink);
+      }
+      .help-title {
+        font-family:
+          "Chalkboard SE", "Comic Sans MS", "Segoe Print",
+          "Hiragino Maru Gothic ProN", sans-serif;
+        text-align: center;
+        color: var(--coral);
+        -webkit-text-stroke: 1px var(--ocean-deep);
+        font-size: clamp(24px, 7vw, 32px);
+        line-height: 1.2;
+      }
+      .help-sub {
+        text-align: center;
+        font-weight: bold;
+        font-size: clamp(11px, 3vw, 13px);
+        color: var(--ocean);
+        margin-bottom: 8px;
+      }
+
+      /* steps */
+      .steps {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(7px, 2vw, 10px);
+      }
+      .steps li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: clamp(15px, 4.4vw, 19px);
+        font-weight: bold;
+        line-height: 1.5;
+      }
+      .steps .num {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--ocean);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-size: 17px;
+        border: 2px solid var(--sun);
+      }
+      .steps em {
+        font-style: normal;
+        color: var(--coral);
+      }
+      .tip {
+        margin: clamp(10px, 3vw, 14px) 0;
+        padding: 8px 12px;
+        background: #fff1c4;
+        border: 2px dashed var(--sun);
+        border-radius: 14px;
+        font-weight: bold;
+        font-size: clamp(14px, 4vw, 17px);
+        line-height: 1.5;
+        text-align: center;
+      }
+      .start-btn {
+        display: block;
+        width: 100%;
+        font-size: clamp(18px, 5vw, 22px);
+        padding: 10px 12px;
+      }
+
+      /* demo: type the sentence, press Check */
+      .type-demo {
+        position: relative;
+        width: 260px;
+        max-width: 100%;
+        height: 182px;
+        margin: 0 auto 8px;
+      }
+      .type-demo .d-pic {
+        position: absolute;
+        left: 98px;
+        top: 0;
+        width: 64px;
+        height: 64px;
+        padding: 4px;
+        background: var(--white);
+        border: 3px solid var(--sun);
+        border-radius: 12px;
+        box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+      }
+      .type-demo .d-pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+      .d-box {
+        position: absolute;
+        left: 12px;
+        top: 72px;
+        width: 236px;
+        height: 36px;
+        padding: 0 10px;
+        display: flex;
+        align-items: center;
+        background: var(--white);
+        border: 3px solid var(--ocean);
+        border-radius: 12px;
+        font-family:
+          "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
+        font-weight: bold;
+        font-size: 15px;
+        color: var(--ocean-deep);
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .d-box.wrong {
+        border-color: var(--coral);
+        animation: shake 0.4s;
+      }
+      .d-box.ok {
+        border-color: #5fd66a;
+      }
+      .d-box .bad-word {
+        color: var(--coral);
+        text-decoration: underline;
+        text-decoration-color: var(--coral);
+        text-decoration-thickness: 3px;
+        text-underline-offset: 3px;
+      }
+      .d-caret {
+        display: inline-block;
+        width: 2px;
+        height: 18px;
+        background: var(--ocean-deep);
+        margin-left: 1px;
+        animation: blink 0.8s steps(2) infinite;
+      }
+      .d-box.wrong .d-caret,
+      .d-box.ok .d-caret {
+        display: none;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      .d-check {
+        position: absolute;
+        left: 85px;
+        top: 116px;
+        width: 90px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--ocean-deep);
+        color: var(--white);
+        border-radius: 12px;
+        font-weight: bold;
+        font-size: 14px;
+        box-shadow: 0 3px 0 #073533;
+      }
+      .type-demo .d-fb {
+        top: 152px;
+      }
+      .ex-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 2px 0 10px;
+      }
+      .ex-row .example-question {
+        font-family:
+          "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
+        font-size: clamp(16px, 4.5vw, 20px);
+        color: var(--ocean-deep);
+        font-weight: bold;
+      }
+
+      /* demo: finger + feedback line */
+      .d-fb {
+        position: absolute;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-weight: bold;
+        font-size: 16px;
+        color: #1d7a2c;
+        opacity: 0;
+        transform: scale(0.8);
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+      }
+      .d-fb.bad {
+        color: #c2522f;
+      }
+      .d-fb.on {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .d-finger {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 5;
+        font-size: 30px;
+        line-height: 1;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform 0.6s ease,
+          opacity 0.3s;
+      }
+      .d-finger span {
+        display: block;
+        transition: transform 0.15s;
+      }
+      .d-finger.tap span {
+        transform: scale(0.82);
+      }
     </style>
   </head>
   <body>
@@ -523,6 +770,13 @@
       <div class="header">
         <a class="reset-btn" href="unit1.html">⬅️ Back</a>
         <h1>Unit 1</h1>
+        <button
+          class="reset-btn help-btn"
+          id="helpBtn"
+          aria-label="あそびかた (How to play)"
+        >
+          ❓
+        </button>
         <button class="reset-btn" id="resetBtn">Play Again 🦜</button>
       </div>
 
@@ -557,12 +811,23 @@
     </div>
 
     <div class="overlay show" id="introOverlay">
-      <div class="win-card intro-card">
-        <div class="example-label">Example</div>
-        <img id="introImg" src="../images/mynames.png" alt="" />
-        <div class="example-question-row">
+      <div class="help-card" lang="ja">
+        <h2 class="help-title">あそびかた 🌴</h2>
+        <p class="help-sub">Type the Sentence</p>
+
+        <div class="type-demo" aria-hidden="true">
+          <div class="d-pic"><img id="introImg" src="" alt="" /></div>
+          <div class="d-box" id="dBox">
+            <span id="dTyped"></span><i class="d-caret"></i>
+          </div>
+          <div class="d-check">Check ✔️</div>
+          <div class="d-fb" id="dFb"></div>
+          <div class="d-finger" id="dFinger"><span>👆</span></div>
+        </div>
+
+        <div class="ex-row">
           <div class="example-question" id="introQuestion">
-            Whats your name?
+            What's your name?
           </div>
           <button
             class="speak-btn"
@@ -573,8 +838,36 @@
             🔊
           </button>
         </div>
-        <p>Type the matching sentence for each picture!</p>
-        <button class="ok-btn" id="introOkBtn">OK</button>
+
+        <ol class="steps">
+          <li>
+            <b class="num">1</b>
+            <span><em>絵</em>を 見よう。</span>
+          </li>
+          <li>
+            <b class="num">2</b>
+            <span>絵に 合う <em>英語の 文</em>を 入力しよう。</span>
+          </li>
+          <li>
+            <b class="num">3</b>
+            <span><em>Check ✔️</em> を おそう。</span>
+          </li>
+          <li>
+            <b class="num">4</b>
+            <span
+              >合って いたら つぎへ! ちがったら、まちがえた ところに
+              <em>線</em>が つくよ。 文を タップして もう 一回!</span
+            >
+          </li>
+        </ol>
+
+        <p class="tip">
+          💡 大文字・小文字、「?」「.」も 同じに しよう!<br />
+          「_」は ぬけて いる ことばだよ。<br />
+          れいの 🔊 を おして 聞いて みよう!
+        </p>
+
+        <button class="ok-btn start-btn" id="introOkBtn">はじめる! 🌴</button>
       </div>
     </div>
 
@@ -877,14 +1170,119 @@
       document
         .getElementById("playAgainBtn")
         .addEventListener("click", newGame);
+      let introSeen = false;
       document.getElementById("introOkBtn").addEventListener("click", () => {
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        stopDemo();
         document.getElementById("introOverlay").classList.remove("show");
-        newGame();
+        if (!introSeen) {
+          introSeen = true;
+          newGame(); // first time: start the game
+        } // reopened with the ❓ button: just go back to the game
       });
 
       gameQuestions = [QUESTIONS[0], ...shuffle(QUESTIONS.slice(1))];
       loadQuestion();
+
+      /* ---- instructions demo: type a sentence with a word missing, check, fix it ---- */
+      const dBox = document.getElementById("dBox");
+      const dTyped = document.getElementById("dTyped");
+      const dFb = document.getElementById("dFb");
+      const dFinger = document.getElementById("dFinger");
+      const dWords = EXAMPLE_SENTENCE.split(" ");
+      const dSkip = dWords.length >= 3 ? 1 : dWords.length - 1;
+      const dWrongPlain = dWords.filter((_, i) => i !== dSkip).join(" ");
+      const dWrongHtml = dWords
+        .map((w, i) =>
+          i === dSkip ? '<span class="bad-word">_</span>' : escapeHtml(w),
+        )
+        .join(" ");
+      const F_BOX = "translate(190px, 82px)";
+      const F_CHECK = "translate(116px, 126px)";
+      let demoToken = 0;
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+      function showFb(text, bad) {
+        dFb.textContent = text;
+        dFb.classList.toggle("bad", !!bad);
+        dFb.classList.add("on");
+      }
+      function demoReset() {
+        dBox.classList.remove("wrong", "ok");
+        dTyped.textContent = "";
+        dFb.classList.remove("on");
+        dFinger.classList.remove("tap");
+        dFinger.style.transition = "none";
+        dFinger.style.opacity = 0;
+        dFinger.style.transform = F_BOX;
+        void dFinger.offsetWidth;
+        dFinger.style.transition = "";
+      }
+      async function tap() {
+        dFinger.classList.add("tap");
+        await sleep(200);
+        dFinger.classList.remove("tap");
+      }
+      async function typeOut(str, alive) {
+        dTyped.textContent = "";
+        for (const ch of str) {
+          if (!alive()) return;
+          dTyped.textContent += ch;
+          await sleep(75);
+        }
+      }
+      function stopDemo() {
+        demoToken++;
+      }
+      async function runDemo() {
+        const token = ++demoToken;
+        const alive = () => token === demoToken;
+        while (alive()) {
+          demoReset();
+          await sleep(600);
+          if (!alive()) return;
+
+          // 1. type the sentence but leave a word out, then press Check
+          dFinger.style.opacity = 1;
+          await sleep(500);
+          await typeOut(dWrongPlain, alive);
+          if (!alive()) return;
+          await sleep(400);
+          dFinger.style.transform = F_CHECK;
+          await sleep(750);
+          await tap();
+          dBox.classList.add("wrong");
+          dTyped.innerHTML = dWrongHtml;
+          showFb("❌ Try again!", true);
+          dFinger.style.opacity = 0;
+          await sleep(2400);
+          if (!alive()) return;
+
+          // 2. type it correctly, press Check
+          dBox.classList.remove("wrong");
+          dTyped.textContent = "";
+          dFb.classList.remove("on");
+          dFinger.style.transform = F_BOX;
+          dFinger.style.opacity = 1;
+          await sleep(750);
+          await typeOut(EXAMPLE_SENTENCE, alive);
+          if (!alive()) return;
+          await sleep(400);
+          dFinger.style.transform = F_CHECK;
+          await sleep(750);
+          await tap();
+          dBox.classList.add("ok");
+          showFb("🎉 That's right!");
+          dFinger.style.opacity = 0;
+          await sleep(2600);
+        }
+      }
+
+      document.getElementById("helpBtn").addEventListener("click", () => {
+        document.getElementById("introOverlay").classList.add("show");
+        runDemo();
+      });
+      runDemo();
     </script>
   </body>
 </html>

@@ -424,12 +424,274 @@
           margin-top: clamp(60px, 14vw, 110px);
         }
       }
+
+      /* ================= how-to-play card ================= */
+      .help-fab {
+        position: fixed;
+        top: max(20px, env(safe-area-inset-top, 20px));
+        left: calc(clamp(10px, 4vw, 24px) + 54px);
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: var(--sun);
+        color: #6b3410;
+        border: 3px solid var(--orange-dark);
+        border-radius: 50%;
+        font-size: 1.2rem;
+        font-family: inherit;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.1s ease;
+      }
+      .help-fab:active {
+        transform: translateY(2px);
+      }
+
+      .overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(107, 52, 16, 0.72);
+        align-items: center;
+        justify-content: center;
+        z-index: 70;
+        padding: 20px;
+      }
+      .overlay.show {
+        display: flex;
+      }
+      @media screen and (orientation: landscape) and (max-height: 450px) {
+        .overlay,
+        .overlay.show,
+        .help-fab {
+          display: none;
+        }
+      }
+
+      .help-card {
+        background: var(--white);
+        border: 4px solid var(--sun);
+        border-radius: 24px;
+        box-shadow: 0 10px 0 rgba(0, 0, 0, 0.15);
+        width: 100%;
+        max-width: 400px;
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+        padding: clamp(14px, 4vw, 24px);
+        font-family:
+          "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN",
+          "BIZ UDPGothic", "Meiryo", sans-serif;
+        color: #6b3410;
+      }
+      .help-title {
+        font-family:
+          "Chalkboard SE", "Comic Sans MS", "Segoe Print",
+          "Hiragino Maru Gothic ProN", sans-serif;
+        text-align: center;
+        color: var(--coral);
+        -webkit-text-stroke: 1px var(--orange-dark);
+        font-size: clamp(24px, 7vw, 32px);
+        line-height: 1.2;
+      }
+      .help-sub {
+        text-align: center;
+        font-weight: bold;
+        font-size: clamp(11px, 3vw, 13px);
+        color: var(--orange-btn);
+        margin-bottom: 10px;
+      }
+
+      /* demo: tap the words into the box, Check, Reset, try again */
+      .b-demo {
+        position: relative;
+        width: 260px;
+        max-width: 100%;
+        margin: 0 auto 12px;
+      }
+      .b-zone {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        min-height: 48px;
+        padding: 6px 8px;
+        border: 3px dashed #cfd8dc;
+        border-radius: 12px;
+        background: #fbfbf4;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .b-zone.correct {
+        border-color: var(--good);
+        background: #e9f9f0;
+      }
+      .b-zone.wrong {
+        border-color: var(--bad);
+        background: #fdecea;
+        animation: shake 0.4s ease;
+      }
+      .b-ph {
+        color: #b7bfc2;
+        font-size: 12px;
+        font-style: italic;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+      }
+      .b-bank {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        min-height: 40px;
+        margin-top: 12px;
+      }
+      .b-chip {
+        background: var(--chip-bg);
+        color: var(--chip-text);
+        border: 2px solid var(--chip-border);
+        border-radius: 10px;
+        padding: 5px 9px;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-weight: bold;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      .b-btns {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .b-btn {
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-weight: bold;
+        font-size: 13px;
+        color: var(--white);
+        border-radius: 10px;
+        padding: 6px 14px;
+      }
+      .b-btn.check {
+        background: var(--orange-btn);
+        box-shadow: 0 3px 0 var(--orange-dark);
+      }
+      .b-btn.reset {
+        background: #7b7f8c;
+        box-shadow: 0 3px 0 #55575f;
+      }
+      .b-fb {
+        height: 22px;
+        margin-top: 8px;
+        text-align: center;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-weight: bold;
+        font-size: 14px;
+        color: var(--good);
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .b-fb.bad {
+        color: var(--bad);
+      }
+      .b-fb.on {
+        opacity: 1;
+      }
+      .d-finger {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 5;
+        font-size: 30px;
+        line-height: 1;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform 0.6s ease,
+          opacity 0.3s;
+      }
+      .d-finger span {
+        display: block;
+        transition: transform 0.15s;
+      }
+      .d-finger.tap span {
+        transform: scale(0.82);
+      }
+
+      /* steps */
+      .steps {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(7px, 2vw, 10px);
+      }
+      .steps li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: clamp(15px, 4.4vw, 19px);
+        font-weight: bold;
+        line-height: 1.5;
+      }
+      .steps .num {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--orange-dark);
+        color: var(--sun);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-size: 17px;
+        border: 2px solid var(--sun);
+      }
+      .steps em {
+        font-style: normal;
+        color: var(--coral);
+      }
+      .tip {
+        margin: clamp(10px, 3vw, 14px) 0;
+        padding: 8px 12px;
+        background: #fff1c4;
+        border: 2px dashed var(--sun);
+        border-radius: 14px;
+        font-weight: bold;
+        font-size: clamp(13px, 3.7vw, 16px);
+        line-height: 1.6;
+        text-align: center;
+      }
+      .start-btn {
+        display: block;
+        width: 100%;
+        font-family:
+          "Chalkboard SE", "Comic Sans MS", "Hiragino Maru Gothic ProN",
+          sans-serif;
+        font-weight: bold;
+        font-size: clamp(18px, 5vw, 22px);
+        color: var(--white);
+        background: var(--orange-dark);
+        border: none;
+        border-radius: 999px;
+        padding: 10px 12px;
+        cursor: pointer;
+        box-shadow: 0 4px 0 #7a3a10;
+      }
+      .start-btn:active {
+        transform: translateY(3px);
+        box-shadow: none;
+      }
     </style>
   </head>
 
   <body>
     <img class="cloud" src="../images/cat.png" alt="" />
     <a class="back-btn" href="unit1.html">←</a>
+    <button class="help-fab" id="helpBtn" aria-label="あそびかた (How to play)">
+      ❓
+    </button>
     <div class="rotate-message">
       <p>📱 Please rotate to portrait mode 📱</p>
     </div>
@@ -479,6 +741,58 @@
             ↺ Play Again
           </button>
         </div>
+      </div>
+    </div>
+
+    <!-- HOW TO PLAY (opens by itself the first time; the ❓ button opens it again) -->
+    <div class="overlay show" id="introOverlay">
+      <div class="help-card" lang="ja">
+        <h2 class="help-title">あそびかた 🌴</h2>
+        <p class="help-sub">Sentence Builder</p>
+
+        <div class="b-demo" id="bDemo" aria-hidden="true">
+          <div class="b-zone" id="bZone">
+            <span class="b-ph" id="bPh">Drop words here…</span>
+          </div>
+          <div class="b-bank" id="bBank"></div>
+          <div class="b-btns">
+            <span class="b-btn reset" id="bReset">↺ Reset</span>
+            <span class="b-btn check" id="bCheck">✓ Check</span>
+          </div>
+          <div class="b-fb" id="bFb"></div>
+          <div class="d-finger" id="bFinger"><span>👆</span></div>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <b class="num">1</b>
+            <span>下の <em>ことば</em>を タップ! 上の ワクに 入るよ。</span>
+          </li>
+          <li>
+            <b class="num">2</b>
+            <span>正しい <em>英語の 文</em>に なるように ならべよう。</span>
+          </li>
+          <li>
+            <b class="num">3</b>
+            <span><em>✓ Check</em> を おそう。</span>
+          </li>
+          <li>
+            <b class="num">4</b>
+            <span
+              >合って いたら <em>Next →</em> で つぎへ! ちがったら 入れかえて
+              もう 一回!</span
+            >
+          </li>
+        </ol>
+
+        <p class="tip">
+          💡 ことばを ひっぱって うごかしても OK!<br />
+          ワクの ことばを タップすると 下に もどるよ。<br />
+          「?」「.」も ことばの ひとつ。 ぜんぶ ならべよう!<br />
+          ⏱️ じかんも はかるよ。 はやく できるかな?
+        </p>
+
+        <button class="start-btn" id="introOkBtn">はじめる! 🌴</button>
       </div>
     </div>
 
@@ -841,6 +1155,158 @@
         .addEventListener("click", startGame);
 
       startGame();
+
+      /* ================= how-to-play card =================
+         The demo uses QUESTIONS[0]: tap the words in a wrong order, press Check,
+         press Reset, then tap them in the right order. */
+      const introOverlay = document.getElementById("introOverlay");
+      const bDemo = document.getElementById("bDemo");
+      const bZone = document.getElementById("bZone");
+      const bBank = document.getElementById("bBank");
+      const bPh = document.getElementById("bPh");
+      const bFb = document.getElementById("bFb");
+      const bFinger = document.getElementById("bFinger");
+      const bCheck = document.getElementById("bCheck");
+      const bReset = document.getElementById("bReset");
+      const DEMO_WORDS = QUESTIONS[0];
+
+      // one chip per word; data-i is the word's position in the correct sentence
+      const bChips = DEMO_WORDS.map((w, i) => {
+        const c = document.createElement("div");
+        c.className = "b-chip";
+        c.textContent = w;
+        c.dataset.i = i;
+        return c;
+      });
+      // the order the words sit in the bank (scrambled, the same every time)
+      const BANK_ORDER = DEMO_WORDS.map((_, i) => i).reverse();
+      // a wrong first try: the first two words swapped
+      const WRONG_ORDER = DEMO_WORDS.map((_, i) => i);
+      if (WRONG_ORDER.length > 1)
+        [WRONG_ORDER[0], WRONG_ORDER[1]] = [WRONG_ORDER[1], WRONG_ORDER[0]];
+      const RIGHT_ORDER = DEMO_WORDS.map((_, i) => i);
+
+      let demoToken = 0;
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+      function bPlaceholder() {
+        bPh.style.display = bZone.querySelector(".b-chip") ? "none" : "inline";
+      }
+      function bToBank() {
+        BANK_ORDER.forEach((i) => bBank.appendChild(bChips[i]));
+        bPlaceholder();
+      }
+      function showFb(text, bad) {
+        bFb.textContent = text;
+        bFb.classList.toggle("bad", !!bad);
+        bFb.classList.add("on");
+      }
+      function pointAt(el) {
+        const r = el.getBoundingClientRect();
+        const d = bDemo.getBoundingClientRect();
+        const x = r.left - d.left + r.width / 2 - 15;
+        const y = r.top - d.top + r.height / 2 - 4;
+        bFinger.style.transform = `translate(${x}px, ${y}px)`;
+      }
+      function demoReset() {
+        bZone.classList.remove("correct", "wrong");
+        bFb.classList.remove("on");
+        bFinger.classList.remove("tap");
+        bToBank();
+      }
+      async function tapDemo() {
+        bFinger.classList.add("tap");
+        await sleep(200);
+        bFinger.classList.remove("tap");
+      }
+      function stopDemo() {
+        demoToken++;
+      }
+      async function tapWords(order, alive) {
+        for (const i of order) {
+          if (!alive()) return false;
+          pointAt(bChips[i]);
+          await sleep(650);
+          await tapDemo();
+          bZone.appendChild(bChips[i]);
+          bPlaceholder();
+          await sleep(300);
+        }
+        return alive();
+      }
+      async function runDemo() {
+        const token = ++demoToken;
+        const alive = () => token === demoToken;
+        while (alive()) {
+          demoReset();
+          // start the finger on the first chip, hidden, with no sliding
+          bFinger.style.transition = "none";
+          bFinger.style.opacity = 0;
+          pointAt(bChips[WRONG_ORDER[0]]);
+          void bFinger.offsetWidth;
+          bFinger.style.transition = "";
+          await sleep(700);
+          if (!alive()) return;
+          bFinger.style.opacity = 1;
+
+          // 1. wrong order -> Check -> "Not quite"
+          if (!(await tapWords(WRONG_ORDER, alive))) return;
+          pointAt(bCheck);
+          await sleep(650);
+          await tapDemo();
+          bZone.classList.add("wrong");
+          showFb("❌ ちがうよ! もう 一回!", true);
+          await sleep(1700);
+          if (!alive()) return;
+
+          // 2. Reset puts every word back
+          pointAt(bReset);
+          await sleep(650);
+          await tapDemo();
+          bZone.classList.remove("wrong");
+          bFb.classList.remove("on");
+          bToBank();
+          await sleep(700);
+          if (!alive()) return;
+
+          // 3. right order -> Check -> correct
+          if (!(await tapWords(RIGHT_ORDER, alive))) return;
+          pointAt(bCheck);
+          await sleep(650);
+          await tapDemo();
+          bZone.classList.add("correct");
+          showFb("✅ Correct!");
+          bFinger.style.opacity = 0;
+          await sleep(2600);
+        }
+      }
+
+      // the timer waits while the card is open, so reading it costs no time
+      let helpOpenedAt = 0;
+      let introSeen = false;
+      function openHelp() {
+        helpOpenedAt = Date.now();
+        introOverlay.classList.add("show");
+        runDemo();
+      }
+      function closeHelp() {
+        stopDemo();
+        introOverlay.classList.remove("show");
+        if (audioCtx.state === "suspended") audioCtx.resume(); // unlocks sound on iPhone/iPad
+        if (!introSeen) {
+          introSeen = true;
+          startGame(); // first time: start the game and the timer now
+        } else if (timerInterval) {
+          startTime += Date.now() - helpOpenedAt; // reopened with ❓: give the time back
+        }
+      }
+      document.getElementById("helpBtn").addEventListener("click", openHelp);
+      document
+        .getElementById("introOkBtn")
+        .addEventListener("click", closeHelp);
+
+      bToBank();
+      runDemo();
     </script>
   </body>
 </html>
