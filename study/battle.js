@@ -15,9 +15,10 @@ const Battle = (() => {
     requireAllTaps: true, // study page: tap every card before Battle unlocks
     optionCount: 4, // answer choices per question
     bossName: "ジャングル モンスター",
-        title: "Adventure Island 🌴",
+            bossNames: ["Sand Monster", "Tropical Monster", "Shin Godzilla Monster", "Grandma Monster"],
     heroA: "sh1",
     heroB: "kh1",
+        title: "Adventure Island 🌴",
     leaves: ["🌴", "🌿", "🍃", "🌴"],
     arenaDeco: ["🌴", "🌴"],
     victoryHtml: "ケビンと サミは ジャングルを ぬけられたよ。<br>ありがとう！ あなたは ゆうしゃ です！",
@@ -81,6 +82,9 @@ const Battle = (() => {
 
   function monSrc(n) {
     return `${cfg.imgPath}${cfg.monsterPrefix}${n}.png`;
+  }
+    function bossNameOf(n) {
+    return (cfg.bossNames || [])[n - 1] || cfg.bossName || "";
   }
   function monImgTag(n, id) {
     return `<img ${id ? `id="${id}"` : ""} src="${monSrc(n)}" alt="monster" onerror="this.outerHTML='<div style=&quot;font-size:7rem&quot;>👾</div>'" />`;
@@ -603,7 +607,7 @@ const Battle = (() => {
       <div class="arena" id="arena">
              <span class="deco" style="top:50px;left:6px">${cfg.arenaDeco[0]}</span>
         <span class="deco" style="top:50px;right:6px">${cfg.arenaDeco[1]}</span>
-        <div class="boss-name">👹 ${cfg.bossName}</div>
+                <div class="boss-name" id="bossName">👹 ${bossNameOf(state.round + 1)}</div>
         <div class="hp-wrap">
           <span class="hp-label">HP</span>
           <div class="hp-bar" style="--seg:${100 / cfg.hitsPerRound}%"><div class="hp-fill" id="hpFill"></div></div>
@@ -700,7 +704,6 @@ const Battle = (() => {
     if (type === "vocab") {
       return {
         icon: iconOf(p, item),
-        jp: "ただしい ことばを えらぼう！",
         en: prompt,
         options: options.map(labelOf),
         answer: labelOf(item),
@@ -709,8 +712,6 @@ const Battle = (() => {
     if (type === "sentence") {
       return {
         icon: iconOf(p, item),
-        jp: "ただしい こたえを えらぼう！",
-        spaced: !prompt,
         en: prompt,
         options: options.map((o) => p.sentence(o, ctx)),
         answer: p.sentence(item, ctx),
@@ -894,9 +895,11 @@ const Battle = (() => {
     }
   }
 
-  function swapMonster(n) {
+    function swapMonster(n) {
     const act = document.getElementById("monAct");
     act.innerHTML = monImgTag(n, "monImg");
+    const bn = document.getElementById("bossName");
+    if (bn) bn.textContent = "👹 " + bossNameOf(n);
     restartAnim(act, "popin");
   }
 
