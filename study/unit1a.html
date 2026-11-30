@@ -579,31 +579,17 @@
 
       /* ---------------- the how-to-play text ---------------- */
       const STUDY_STEPS = `
-        <ol class="steps">
-          <li><b class="num">1</b><span>下の <b>しつもんカード</b>を タップ！ えいごの しつもんと こたえが <ruby>聞<rt>き</rt></ruby>こえるよ。</span></li>
-          <li><b class="num">2</b><span>タップした カードは みどりいろに なって、<b>⭐</b> が ひかるよ。</span></li>
-          <li><b class="num">3</b><span><span class="en">10</span>まい ぜんぶ タップすると、<b>⚔️ バトル</b>の ボタンが おせるように なるよ！</span></li>
-        </ol>`;
+  <ol class="steps">
+    <li><b class="num">1</b><span>カードを タップ！ 🔊 こえが きこえるよ。</span></li>
+    <li><b class="num">2</b><span>ぜんぶ タップすると、<b>⚔️ バトル</b>が できるよ！</span></li>
+  </ol>`;
 
       const BATTLE_STEPS = `
-        <ol class="steps">
-          <li><b class="num">1</b><span>えいごの しつもんが でるよ。 <b>🔊</b> を おすと、もういちど <ruby>聞<rt>き</rt></ruby>けるよ。</span></li>
-          <li><b class="num">2</b><span>ただしい こたえを えらんで タップ！</span></li>
-          <li><b class="num">3</b><span><b class="good">⭕ あたり</b> → モンスターを こうげき！ <span class="en">HP</span>（モンスターの ちから）が へるよ。</span></li>
-          <li><b class="num">4</b><span><b class="bad">❌ まちがい</b> → ハート <b>❤️</b> が 1つ へるよ。 <b class="good">みどりの ボタン</b>が ただしい こたえ。 それを タップして つぎへ！</span></li>
-          <li><b class="num">5</b><span><span class="en">HP</span>が 0に なったら <span class="en">ROUND CLEAR!</span> 3つの ラウンドを クリアしたら しょうり！</span></li>
-          <li><b class="num">6</b><span>ハートが ぜんぶ なくなったら、おなじ ラウンドを もういちど。 だいじょうぶ！</span></li>
-        </ol>
-        <div class="tip">
-          💡 もんだいは ３しゅるい あるよ。
-          <ul>
-            <li>① しつもんに あう <b>こたえ</b>を えらぶ</li>
-            <li>② この こたえは ただしい？ → <span class="en">Yes</span> か <span class="en">No</span></li>
-            <li>③ 🔊 を <ruby>聞<rt>き</rt></ruby>いて、こたえを えらぶ（ラウンド 3）</li>
-          </ul>
-          ラウンドが すすむほど、むずかしく なるよ。
-        </div>`;
-
+  <ol class="steps">
+    <li><b class="num">1</b><span>🔊 を きいて、ただしい こたえを タップ！</span></li>
+    <li><b class="num">2</b><span><b class="good">⭕</b> モンスターを やっつけよう！</span></li>
+    <li><b class="num">3</b><span><b class="bad">❌</b> ハートが へるよ。 <b class="good">みどりの ボタン</b>を タップ！</span></li>
+  </ol>`;
       function openHelp() {
         const card = document.getElementById("helpCard");
         card.innerHTML = `
@@ -648,41 +634,28 @@
           heading: "じぶんの ことを はなそう",
           topicHtml: '<span class="en">しつもんと こたえ</span>',
           introHtml: `
-            <p class="jp">
-              <span class="en">名前・年・気分（きぶん）・しゅっしん（生まれたところ）・すんでいるところ</span> <br>など、
-              じぶんの ことを きかれたら こたえられるように れんしゅうします。
-            </p>
+        <div class="howto">
+  <div class="howto-title">📖 あそびかた</div>
 
-            <div class="howto">
-              <div class="howto-title">📖 あそびかた</div>
-              <p class="jp" style="margin-bottom:6px;">
-                この ページは ２つの ぶぶんで できています。<br>
-                <b>① べんきょう</b> → <b>② モンスターと バトル</b>
-              </p>
+  <h3 class="part-title">① べんきょう</h3>
+  ${STUDY_STEPS}
+  <div class="practice">
+    <div class="hint">👇 ためして みよう！</div>
+    <div class="review-list" style="margin:0;">
+      <div class="review-row" data-say="What's your name? I'm Sami.">
+        <div class="qa">
+          <span class="review-en">What's your name?</span>
+          <span class="ans">→ I'm Sami.</span>
+          <span class="review-jp">おなまえは？</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
-              <h3 class="part-title">① べんきょう</h3>
-              ${STUDY_STEPS}
-              <div class="practice">
-                <div class="hint">👇 まず ためして みよう！</div>
-                <div class="review-list" style="margin:0;">
-                  <div class="review-row" data-say="What's your name? I'm Sami.">
-                    <div class="qa">
-                      <span class="review-en">What's your name?</span>
-                      <span class="ans">→ I'm Sami.</span>
-                      <span class="review-jp">おなまえは？</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <h3 class="part-title">② バトル</h3>
-              <p class="jp" style="margin-bottom:6px;">
-                下の ようすを みてね。 まちがえた ときと、あっていた ときの
-                ２つが でるよ。
-              </p>
-              ${demoHtml()}
-              ${BATTLE_STEPS}
-            </div>
+  <h3 class="part-title">② バトル</h3>
+  ${demoHtml()}
+  ${BATTLE_STEPS}
+</div>
 
             <h2 class="section-title">しつもんカード</h2>`,
           gemHtml: `<div class="review-list">${rowCards}</div>`,

@@ -6,12 +6,12 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
-    <title>Unit 7. What food do you like？ | Adventure Island 3</title>
+    <title>Unit 8. Can you swim？ | Adventure Island 3</title>
     <link rel="stylesheet" href="battle-orange.css" />
   </head>
 
   <body>
-    <h1 class="page-title">Unit 7：What food do you like?</h1>
+    <h1 class="page-title">Unit 8</h1>
     <a class="back-btn" href="index.html">← Back</a>
     <div id="app"></div>
 
@@ -19,50 +19,55 @@
     <script src="battle.js"></script>
     <script>
       const ITEMS = [
-        { en: "fruit", key: "fruit" },
-        { en: "sport", key: "sport" },
-        { en: "food", key: "food" },
-        { en: "drink", key: "drink" },
-        { en: "color", key: "color" },
-        { en: "animal", key: "animal" },
-        { en: "game", key: "game" },
-        { en: "school subject", key: "subject" },
+        { en: "catch", key: "catch" },
+        { en: "fly", key: "fly" },
+        { en: "swim", key: "swim" },
+        { en: "count", key: "count" },
+        { en: "pick up", key: "pick_up" },
+        { en: "climb", key: "climb" },
+        { en: "ride", key: "ride" },
+        { en: "drive", key: "drive" },
       ];
 
       Battle.start({
-        bossName: "すきな もの モンスター",
+        bossName: "できること モンスター",
         monsterSets: ["1mon", "2mon", "3mon", "4mon"],
         rounds: [
           ["vocab"],
-          ["sentence", "sentence", "truefalse"],
-          ["vocab", "sentence", "listen", "truefalse"],
+          ["sentence", "sentence", "yesno"],
+          ["vocab", "sentence", "listen", "yesno"],
         ],
 
         story: {
           lines: [
-            "ケビンと サミは モンスターに すきな ものを きかれたよ！",
-            "「What ... do you like?」の しつもんを おぼえて たたかおう！",
+            "ケビンと サミの まえに おおきな モンスターが！",
+            "モンスターは 「Can you ...?」と きいてくるよ。",
+            "こたえて、たおそう！",
           ],
         },
 
         study: {
-          heading: "すきな ものの べんきょう",
-          topicHtml: "しゅるい（categories）",
+          heading: "できることの べんきょう",
+          topicHtml: "うごき（actions）",
           cards: ITEMS,
           pattern: {
-            introHtml: "「なにが すき？」と きくときは、こう いいます。",
+            introHtml: "「できますか」と きくときは、こう いいます。",
             lines: [
-              {
-                en: '"What sport do you like?"',
-                jp: "どんな スポーツが すきですか？",
-              },
-              { en: '"I like baseball."', jp: "やきゅうが すきです。" },
+              { en: '"Can you swim?"', jp: "およぐことが できますか？" },
+              { en: '"Yes, I can."', jp: "はい、できます。" },
+              { en: '"No, I can\'t."', jp: "いいえ、できません。" },
             ],
           },
         },
 
         patterns: [
-          { items: ITEMS, sentence: (it) => `What ${it.en} do you like?` },
+          {
+            items: ITEMS,
+            sentence: (it) => `Can you ${it.en}?`,
+            ask: (it) => `Can you ${it.en}?`,
+            yes: "Yes, I can.",
+            no: "No, I can't.",
+          },
         ],
       });
     </script>

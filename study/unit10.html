@@ -6,124 +6,183 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
-    <title>Unit 19. Are you happy？ | Adventure Island 3</title>
+    <title>Unit 10. Review | Adventure Island 3</title>
     <link rel="stylesheet" href="battle-orange.css" />
   </head>
 
   <body>
-    <h1 class="page-title">Unit 19：Are you happy?</h1>
+    <h1 class="page-title">Unit 10：Review</h1>
     <a class="back-btn" href="index.html">← Back</a>
     <div id="app"></div>
 
     <script src="review.js"></script>
     <script src="battle.js"></script>
     <script>
-      const ITEMS = [
-        { en: "happy", key: "happy" },
-        { en: "sad", key: "sad" },
-        { en: "cold", key: "cold1" },
-        { en: "hot", key: "hot1" },
-        { en: "sick", key: "sick" },
-        { en: "hungry", key: "hungry" },
-        { en: "thirsty", key: "thirsty" },
-        { en: "tired", key: "tired" },
+      const UNIT2_ITEMS = [
+        { en: "a marker", key: "marker" },
+        { en: "a phone", key: "phone" },
+        { en: "a dice", key: "dice" },
+        { en: "a watch", key: "watch" },
+        { en: "a glue stick", key: "glue-stick" },
+        { en: "an umbrella", key: "umbrella" },
+        { en: "a camera", key: "camera" },
+        { en: "glasses", key: "glasses" },
       ];
-
-      // The question form changes with the subject (you / he / she / they)
-      const SUBJECT_FORMS = [
-        {
-          q: (adj) => `Are you ${adj}?`,
-          yes: "Yes, I am.",
-          no: "No, I'm not.",
-        },
-        {
-          q: (adj) => `Is he ${adj}?`,
-          yes: "Yes, he is.",
-          no: "No, he isn't.",
-        },
-        {
-          q: (adj) => `Is she ${adj}?`,
-          yes: "Yes, she is.",
-          no: "No, she isn't.",
-        },
-        {
-          q: (adj) => `Are they ${adj}?`,
-          yes: "Yes, they are.",
-          no: "No, they aren't.",
-        },
+      const UNIT3_ITEMS = [
+        { en: "a flower", plural: "flowers", key: "flower" },
+        { en: "a horse", plural: "horses", key: "horse" },
+        { en: "a duck", plural: "ducks", key: "duck" },
+        { en: "a mountain", plural: "mountains", key: "mountain" },
+        { en: "a tree", plural: "trees", key: "tree" },
+        { en: "a cloud", plural: "clouds", key: "cloud" },
+        { en: "a pond", plural: "ponds", key: "pond" },
+        { en: "a tent", plural: "tents", key: "tent" },
+      ];
+      const UNIT4_ITEMS = [
+        { en: "hair", key: "hair" },
+        { en: "face", key: "face" },
+        { en: "eye", key: "eye" },
+        { en: "ear", key: "ear" },
+        { en: "nose", key: "nose" },
+        { en: "mouth", key: "mouth" },
+        { en: "head", key: "head" },
+        { en: "body", key: "body" },
+        { en: "arm", key: "arm" },
+        { en: "hand", key: "hand" },
+        { en: "leg", key: "leg" },
+        { en: "foot", key: "foot" },
+      ];
+      const UNIT5_ITEMS = [
+        { en: "a doctor", key: "doctor" },
+        { en: "a firefighter", key: "fire-fighter" },
+        { en: "a dentist", key: "dentist" },
+        { en: "a pilot", key: "pilot" },
+        { en: "a nurse", key: "nurse" },
+        { en: "a police officer", key: "police-officer" },
+        { en: "a student", key: "student" },
+        { en: "a chef", key: "chef" },
+      ];
+      const UNIT6_ITEMS = [
+        { en: "a ball", key: "ball" },
+        { en: "a doll", key: "doll" },
+        { en: "a game", key: "game" },
+        { en: "a kite", key: "kite" },
+        { en: "a bat", key: "bat" },
+        { en: "a dinosaur", key: "dinosaur" },
+        { en: "a balloon", key: "balloon" },
+        { en: "a card", key: "card" },
+      ];
+      const UNIT7_ITEMS = [
+        { en: "fruit", key: "fruit" },
+        { en: "sport", key: "sport" },
+        { en: "food", key: "food" },
+        { en: "drink", key: "drink" },
+        { en: "color", key: "color" },
+        { en: "animal", key: "animal" },
+        { en: "school subject", key: "subject" },
+      ];
+      const UNIT8_ITEMS = [
+        { en: "catch", key: "catch" },
+        { en: "fly", key: "fly" },
+        { en: "swim", key: "swim" },
+        { en: "count", key: "count" },
+        { en: "pick up", key: "pick_up" },
+        { en: "climb", key: "climb" },
+        { en: "ride", key: "ride" },
+        { en: "drive", key: "drive" },
+      ];
+      const UNIT9_ITEMS = [
+        { en: "a table", key: "table" },
+        { en: "a computer", key: "computer" },
+        { en: "a rug", key: "rug" },
+        { en: "a cupboard", key: "cupboard" },
+        { en: "the floor", key: "floor" },
+        { en: "a bookcase", key: "bookcase" },
+        { en: "a sofa", key: "sofa" },
+        { en: "a TV", key: "TV" },
       ];
 
       Battle.start({
-        bossName: "きもち モンスター",
+        bossName: "ボス モンスター",
         monsterSets: ["1mon", "2mon", "3mon", "4mon"],
-        rounds: [
-          ["vocab"],
-          ["sentence", "sentence", "yesno"],
-          ["vocab", "sentence", "listen", "yesno"],
-        ],
 
         story: {
           lines: [
-            "ケビンと サミの きもちが モンスターに かわされちゃった！",
-            "「Are you ...?」「Is he ...?」「Is she ...?」に こたえて もどそう！",
+            "ケビンと サミは ついに ボスの ところに たどりついたよ！",
+            "いままで べんきょうした ことを ぜんぶ つかって たたかおう！",
           ],
         },
 
         study: {
-          heading: "きもちの べんきょう",
-          topicHtml: "きもち（feelings）",
-          cards: ITEMS,
-          pattern: {
-            introHtml: "だれの ことか によって、きき方が かわるよ。",
-            lines: [
-              {
-                en: '"Are you cold?" → "Yes, I am." / "No, I\'m not."',
-                jp: "あいてに きくとき",
-              },
-              {
-                en: '"Is he cold?" → "Yes, he is." / "No, he isn\'t."',
-                jp: "かれに ついて きくとき",
-              },
-              {
-                en: '"Is she cold?" → "Yes, she is." / "No, she isn\'t."',
-                jp: "かのじょに ついて きくとき",
-              },
-            ],
-          },
+          heading: "ぜんぶの ふくしゅう",
+          topicHtml: "ぶんぽう（grammar）",
+          introHtml:
+            '<p class="jp">Unit 1 から Unit 9 まで べんきょうした <span class="en">grammar（ぶんぽう）</span> を さっと ふくしゅうします。</p>',
+          rows: [
+            { unit: "Unit 1", en: "What's your name? / How are you?" },
+            {
+              unit: "Unit 2",
+              en: "Do you have a marker? → Yes, I do. / No, I don't.",
+            },
+            { unit: "Unit 3", en: "What are they? → They're trees." },
+            { unit: "Unit 4", en: "This is my nose." },
+            { unit: "Unit 5", en: "Who is she? → She's a nurse." },
+            { unit: "Unit 6", en: "Whose ball is this? → It's my ball." },
+            {
+              unit: "Unit 7",
+              en: "What sport do you like? → I like baseball.",
+            },
+            {
+              unit: "Unit 8",
+              en: "Can you swim? → Yes, I can. / No, I can't.",
+            },
+            { unit: "Unit 9", en: "Where is the TV? → It's on the sofa." },
+          ],
+          afterHtml:
+            '<p class="jp" style="margin-top:10px;">バトルでは Unit 2〜9 の ことばと えを つかいます。</p>',
         },
 
+        // Every sentence pattern from the units, each with its own word bank so
+        // wrong answers stay meaningful (jobs only compete against other jobs, and so on).
         patterns: [
           {
-            items: ITEMS,
-            // the subject form is chosen once per question, so every answer choice shares it
-            makeCtx: () => ({ form: Battle.util.pick(SUBJECT_FORMS) }),
-            sentence: (it, ctx) => ctx.form.q(it.en),
+            items: UNIT2_ITEMS,
+            sentence: (it) => `Do you have ${it.en}?`,
+          },
+          {
+            items: UNIT3_ITEMS,
+            sentence: (it) => `They're ${it.plural}.`,
+          },
+          {
+            items: UNIT4_ITEMS,
+            sentence: (it) => `This is my ${it.en}.`,
+          },
+          {
+            items: UNIT5_ITEMS,
+            makeCtx: () => ({ pron: Math.random() < 0.5 ? "He's" : "She's" }),
+            sentence: (it, ctx) => `${ctx.pron} ${it.en}.`,
+          },
+          {
+            items: UNIT6_ITEMS,
+            sentence: (it) => `It's my ${it.en.replace(/^(a|the) /, "")}.`,
+          },
+          {
+            items: UNIT7_ITEMS,
+            sentence: (it) => `What ${it.en} do you like?`,
+          },
+          {
+            items: UNIT8_ITEMS,
+            sentence: (it) => `Can you ${it.en}?`,
+          },
+          {
+            items: UNIT9_ITEMS,
+            makeCtx: () => ({
+              prep: Battle.util.pick(["on", "in", "under", "next to"]),
+            }),
+            sentence: (it, ctx) =>
+              `It's ${ctx.prep} the ${it.en.replace(/^(a|the) /, "")}.`,
           },
         ],
-
-        // yes/no questions: the subject form is random and the Yes / No buttons change with it
-        generators: {
-          yesno: (() => {
-            const next = Battle.util.picker(ITEMS, (x) => x.en);
-            return () => {
-              const item = next();
-              const form = Battle.util.pick(SUBJECT_FORMS);
-              const isTrue = Math.random() < 0.5;
-              const asked = isTrue
-                ? item
-                : Battle.util.pick(ITEMS.filter((x) => x.en !== item.en));
-              return {
-                icon: Battle.util.renderItem(item),
-                jp: "しつもんに こたえよう！",
-                en: form.q(asked.en),
-                enClass: "phrase-q",
-                options: [form.yes, form.no],
-                answer: isTrue ? form.yes : form.no,
-                layout: "two",
-              };
-            };
-          })(),
-        },
       });
     </script>
   </body>
