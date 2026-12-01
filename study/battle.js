@@ -870,7 +870,7 @@ const Battle = (() => {
         feedback.className = "feedback bad";
         setTimeout(showGameOver, 1200);
       } else {
-        feedback.textContent = "Oh no! みどりの ボタンを タップ！";
+               feedback.textContent = "Oh no! Tap the green button!";
         feedback.className = "feedback bad";
         correctBtn.disabled = false;
         correctBtn.classList.add("tap-me");
@@ -922,13 +922,13 @@ const Battle = (() => {
       panel.innerHTML = `
         <div class="result-panel">
           <div class="big">ROUND ${state.round + 1} CLEAR! ⭐</div>
-          <p class="jp center-text" style="margin-bottom:8px;">
-            モンスターが よろよろ している…！<br>
-            でも まだ たおれて いないよ。つぎも がんばろう！
+                   <p class="jp center-text" style="margin-bottom:8px;">
+            The monster is getting weak!<br>
+            One more round. You can do it!
           </p>
           <div class="btn-row" style="margin-top:6px;">
             <button class="btn btn-primary btn-big" id="nextRoundBtn">
-              Round ${state.round + 2}！<small>つぎの ラウンドへ</small>
+                          Round ${state.round + 2}!<small>Let's go!</small>
             </button>
           </div>
         </div>`;
@@ -941,9 +941,9 @@ const Battle = (() => {
       panel.innerHTML = `
         <div class="result-panel">
           <div class="big">YOU WIN! 🎉</div>
-          <p class="jp center-text" style="margin-bottom:8px;">モンスターを たおした！やったね！</p>
+                   <p class="jp center-text" style="margin-bottom:8px;">You beat the monster! Great job!</p>
           <div class="btn-row" style="margin-top:6px;">
-            <button class="btn btn-primary btn-big" id="winBtn">Next<small>つぎへ</small></button>
+                     <button class="btn btn-primary btn-big" id="winBtn">Next</button>
           </div>
         </div>`;
       document.getElementById("winBtn").onclick = () => {
@@ -960,12 +960,12 @@ const Battle = (() => {
     panel.innerHTML = `
       <div class="result-panel">
         <div class="big">Oh no! 😵</div>
-        <p class="jp center-text" style="margin-bottom:8px;">
-          ハートが なくなっちゃった…<br>
-          だいじょうぶ！ もういちど ちょうせん しよう！
+               <p class="jp center-text" style="margin-bottom:8px;">
+          No more hearts!<br>
+          Don't worry. Try again!
         </p>
         <div class="btn-row" style="margin-top:6px;">
-          <button class="btn btn-primary btn-big" id="retryRoundBtn">Try Again!<small>もういちど</small></button>
+                    <button class="btn btn-primary btn-big" id="retryRoundBtn">Try Again!</button>
         </div>
       </div>`;
     document.getElementById("retryRoundBtn").onclick = () => startRound(state.round);
@@ -1011,6 +1011,7 @@ const Battle = (() => {
       ${Review.html()}
       <div class="btn-row">
         <button class="btn btn-primary" id="againBtn">もういちど たたかう</button>
+      
       </div>
     `;
     launchConfetti(40);
