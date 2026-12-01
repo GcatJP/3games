@@ -786,7 +786,10 @@ const Battle = (() => {
 
   function renderQuestion(d) {
     const parts = [];
-    if (d.icon) parts.push(`<div class="quiz-icon${d.multi ? " multi" : ""}">${d.icon}</div>`);
+  if (d.icon) {
+  const multi = d.multi || (d.icon.match(/<img/g) || []).length > 1;
+  parts.push(`<div class="quiz-icon${multi ? " multi" : ""}">${d.icon}</div>`);
+}
     if (d.jp || d.jpHtml)
       parts.push(`<p class="question-jp${d.spaced ? " spaced" : ""}">${d.jpHtml ?? esc(d.jp)}</p>`);
     if (d.topHtml) parts.push(d.topHtml);

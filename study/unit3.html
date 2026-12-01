@@ -63,7 +63,15 @@
           },
         },
 
-        patterns: [{ items: ITEMS, sentence: (it) => `They're ${it.plural}.` }],
+        patterns: [
+          {
+            items: ITEMS,
+            types: ["sentence", "truefalse", "listen"],
+            icon: (it) => Battle.util.img(it.key).repeat(2),
+            say: (it) => `They're ${it.plural}`,
+            sentence: (it) => `They're ${it.plural}.`,
+          },
+        ],
       });
     </script>
   </body>
