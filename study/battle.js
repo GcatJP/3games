@@ -14,8 +14,13 @@ const Battle = (() => {
     hitsPerRound: 8,
     requireAllTaps: true, // study page: tap every card before Battle unlocks
     optionCount: 4, // answer choices per question
-    bossName: "ジャングル モンスター",
-            bossNames: ["Sand Monster", "Tropical Monster", "Shin Godzilla Monster", "Grandma Monster"],
+       bossName: "Monster",
+          bossNames: {
+      "1mon": ["Jungle Monster"],
+      "2mon": ["Tree Monster"],
+      "3mon": ["Tiger Monster"],
+      "4mon": ["Godzilla Monster"],
+    },
     heroA: "sh1",
     heroB: "kh1",
         title: "Adventure Island 🌴",
@@ -83,8 +88,10 @@ const Battle = (() => {
   function monSrc(n) {
     return `${cfg.imgPath}${cfg.monsterPrefix}${n}.png`;
   }
-    function bossNameOf(n) {
-    return (cfg.bossNames || [])[n - 1] || cfg.bossName || "";
+  function bossNameOf(n) {
+    const names = cfg.bossNames;
+    const list = Array.isArray(names) ? names : (names || {})[cfg.monsterPrefix] || [];
+    return list[n - 1] ?? list[0] ?? cfg.bossName ?? "";
   }
   function monImgTag(n, id) {
     return `<img ${id ? `id="${id}"` : ""} src="${monSrc(n)}" alt="monster" onerror="this.outerHTML='<div style=&quot;font-size:7rem&quot;>👾</div>'" />`;
@@ -723,7 +730,7 @@ const Battle = (() => {
       const stmt = p.sentence(isTrue ? item : other, ctx);
       return {
         icon: iconOf(p, item),
-        jp: "この ぶんは ただしい？",
+              jp: "Is this right?",
         en: stmt,
         enClass: "phrase-q",
         options: ["Yes", "No"],
@@ -739,7 +746,7 @@ const Battle = (() => {
       const no = p.no || "No, it isn't.";
       return {
         icon: iconOf(p, item),
-        jp: "しつもんに こたえよう！",
+               jp: "Answer the question!",
         en: p.ask(asked, ctx),
         enClass: "phrase-q",
         options: [yes, no],
@@ -749,7 +756,7 @@ const Battle = (() => {
     }
     if (type === "listen") {
       return {
-        jp: "きいて、えらぼう！",
+               jp: "Listen and choose!",
         bigSpeak: sayOf(p, item),
         en: "Listen! Tap the right picture.",
         enSmall: true,
@@ -764,7 +771,7 @@ const Battle = (() => {
     }
     /* word2pic: read the word, pick the picture */
     return {
-      jp: "ことばを よんで、えを えらぼう！",
+           jp: "Read the word. Pick the picture!",
       topHtml: `<p class="word-big">${esc(labelOf(item))}
         <button class="speak-btn" style="display:inline-flex;vertical-align:middle;" data-say="${esc(sayOf(p, item))}" aria-label="Listen">🔊</button></p>`,
       options: options.map((o) => ({
