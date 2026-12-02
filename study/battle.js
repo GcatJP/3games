@@ -16,10 +16,10 @@ const Battle = (() => {
     optionCount: 4, // answer choices per question
        bossName: "Monster",
           bossNames: {
-      "1mon": ["Jungle Monster"],
-      "2mon": ["Tree Monster"],
-      "3mon": ["Tiger Monster"],
-      "4mon": ["Godzilla Monster"],
+      "1mon": ["Sand Monster"],
+      "2mon": ["Island Monster"],
+      "3mon": ["Godzilla Monster"],
+      "4mon": ["Baba Monster"],
     },
     heroA: "sh1",
     heroB: "kh1",
