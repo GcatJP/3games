@@ -42,7 +42,7 @@
           lines: [
             "ケビンと サミは まちの ひとたちを さがしているよ。",
             "でも モンスターが みんなの しごとを うばっちゃった！",
-            "「Who is she?」に こたえて とりかえそう！",
+            "「Who is he/she?」に こたえて とりかえそう！",
           ],
         },
 
@@ -53,10 +53,10 @@
           pattern: {
             introHtml: "「だれですか？」と きくときは、こう いいます。",
             lines: [
-              { en: '"Who is she?"', jp: "かのじょは だれですか？" },
+              { en: '"Who is he/she?"', jp: "かれ／かのじょは だれですか？" },
               {
-                en: '"She\'s a nurse."',
-                jp: 'かのじょは かんごし です。（おとこのひと なら "He\'s" を つかうよ）',
+                en: '"He/She is a nurse."',
+                jp: "かれ／かのじょは かんごし です。",
               },
             ],
           },
@@ -65,9 +65,7 @@
         patterns: [
           {
             items: ITEMS,
-            // He's / She's is chosen once per question, so every answer choice uses the same pronoun
-            makeCtx: () => ({ pron: Math.random() < 0.5 ? "He's" : "She's" }),
-            sentence: (it, ctx) => `${ctx.pron} ${it.en}.`,
+            sentence: (it) => `He/She is ${it.en}.`,
           },
         ],
       });
