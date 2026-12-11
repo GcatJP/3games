@@ -325,12 +325,35 @@
         padding: 0 20px;
       }
       /* iPad held upright: ask for landscape */
-      @media (orientation: portrait) {
+      /* iPad held upright: ask for landscape */
+      @media (orientation: portrait) and (min-width: 601px) {
         .wrap {
           display: none;
         }
         .rotate-msg {
           display: flex;
+        }
+      }
+
+      /* Phone held upright: show the buttons in a scrolling 4-column grid */
+      @media (orientation: portrait) and (max-width: 600px) {
+        .rotate-msg {
+          display: none;
+        }
+        h1 {
+          font-size: clamp(18px, 6vw, 28px);
+        }
+        .grid {
+          grid-template-columns: repeat(4, 1fr);
+          grid-template-rows: none;
+          grid-auto-rows: clamp(64px, 18vw, 90px);
+          overflow-y: auto;
+          padding-bottom: 12px;
+          -webkit-overflow-scrolling: touch;
+          align-content: start;
+        }
+        .unit-btn {
+          font-size: clamp(18px, 5.5vw, 28px);
         }
       }
     </style>
